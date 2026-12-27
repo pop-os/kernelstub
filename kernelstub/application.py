@@ -142,6 +142,10 @@ class Kernelstub():
         config = Config.Config()
         configuration = config.config['user']
 
+        if not configuration.get('enabled', True) and not args.print_config:
+            log.warning('Kernelstub is disabled. No changes will be made.')
+            exit(0)
+
         if args.preserve_live and configuration['live_mode']:
             configuration['live_mode'] = True
             log.warning(
@@ -292,7 +296,6 @@ class Kernelstub():
 
         drive = Drive.Drive(root_path=root_path, esp_path=esp_path)
         nvram = Nvram.NVRAM(opsys.name, opsys.version)
-        installer = Installer.Installer(nvram, opsys, drive)
 
         # Log some helpful information, to file and optionally console
         info = (
@@ -313,12 +316,15 @@ class Kernelstub():
 
         if args.print_config:
             all_config = (
+                '   Enabled:.......................%s\n' % configuration.get('enabled', True) +
                 '   ESP Location:..................%s\n' % configuration['esp_path'] +
                 '   Management Mode:...............%s\n' % configuration['manage_mode'] +
                 '   Install Loader configuration:..%s\n' % configuration['setup_loader'] +
                 '   Configuration version:.........%s\n' % configuration['config_rev'])
             log.info('Configuration details: \n\n%s' % all_config)
             exit(0)
+
+        installer = Installer.Installer(nvram, opsys, drive)
 
         log.debug('Setting up boot...')
 
