@@ -33,6 +33,7 @@ class Config():
     config = {}
     config_default = {
         'default': {
+            'enabled': True,
             'kernel_options': ['quiet', 'splash'],
             'esp_path': "/boot/efi",
             'setup_loader': False,

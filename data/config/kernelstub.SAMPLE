@@ -1,5 +1,6 @@
 {
   "default": {
+    "enabled": true,
     "kernel_options": "quiet splash",
     "esp_path": "/boot/efi",
     "setup_loader": false,
